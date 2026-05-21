@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Dump — Home & Family</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #f5f0e8;
+    --card: #fffdf8;
+    --ink: #1e1a14;
+    --ink-muted: #6b6357;
+    --accent: #c17f3e;
+    --q1: #c0392b;
+    --q1-bg: #fdf0ee;
+    --q2: #2e7d5e;
+    --q2-bg: #eef6f1;
+    --q3: #b07d1a;
+    --q3-bg: #fdf6e3;
+    --q4: #7a7a7a;
+    --q4-bg: #f3f3f1;
+    --border: #e2dcd2;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--ink);
+    color: #f5f0e8;
+    padding: 36px 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(193,127,62,0.12);
+  }
+  .header-meta {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(245,240,232,0.6);
+  }
+
+  /* ONE THING */
+  .one-thing {
+    background: var(--accent);
+    color: #fff;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .one-thing-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+  .one-thing-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 3vw, 18px);
+    font-weight: 700;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.82; }
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 28px 20px 0; }
+
+  /* EMOTIONAL CHECK-IN */
+  .emotion-card {
+    background: #fef9f0;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .emotion-card .label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: var(--border);
+    border-radius: 8px;
+    padding: 4px;
+    width: fit-content;
+  }
+  .tab {
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  /* FILTER */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--ink-muted);
+    transition: all 0.2s;
+  }
+  .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #fef4e8;
+    font-weight: 500;
+  }
+
+  /* COVEY GRID */
+  .covey-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 600px) { .covey-grid { grid-template-columns: 1fr; } }
+
+  .q-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border-top: 3px solid;
+  }
+  .q-card.q1 { border-color: var(--q1); }
+  .q-card.q2 { border-color: var(--q2); }
+  .q-card.q3 { border-color: var(--q3); }
+  .q-card.q4 { border-color: var(--q4); }
+
+  .q-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .q1 .q-title { color: var(--q1); }
+  .q2 .q-title { color: var(--q2); }
+  .q3 .q-title { color: var(--q3); }
+  .q4 .q-title { color: var(--q4); }
+
+  /* TASK ITEMS */
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-item.done { opacity: 0.35; }
+  .task-item.done .task-text { text-decoration: line-through; }
+
+  .task-check {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    background: white;
+  }
+  .task-item.done .task-check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .task-check-inner {
+    width: 8px; height: 8px;
+    background: white;
+    border-radius: 2px;
+    display: none;
+  }
+  .task-item.done .task-check-inner { display: block; }
+
+  .task-body { flex: 1; }
+  .task-text { font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .task-tags {
+    display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .tag-project { background: #e8f0fe; color: #1a56b0; }
+  .tag-area { background: #eef6f1; color: #2e7d5e; }
+  .tag-resource { background: #fdf6e3; color: #8a6000; }
+  .tag-shared { background: #f3e8ff; color: #6b21a8; }
+  .tag-adam { background: #fef0ee; color: #b91c1c; }
+
+  /* PARA VIEW */
+  .para-section {
+    background: var(--card);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .para-header {
+    padding: 14px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .para-header:hover { background: rgba(0,0,0,0.02); }
+  .para-body { padding: 8px 20px 16px; }
+  .para-chevron { transition: transform 0.2s; font-size: 11px; }
+  .para-section.collapsed .para-chevron { transform: rotate(-90deg); }
+  .para-section.collapsed .para-body { display: none; }
+
+  /* OPEN LOOPS */
+  .open-loops {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+    border-left: 4px solid #9b59b6;
+  }
+  .open-loops h3 {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9b59b6;
+    margin-bottom: 14px;
+  }
+  .loop-item {
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-muted);
+    line-height: 1.5;
+    display: flex; gap: 8px;
+  }
+  .loop-item:last-child { border-bottom: none; }
+  .loop-dot { color: #9b59b6; flex-shrink: 0; margin-top: 2px; }
+
+  /* VIEW TOGGLES */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* HIDDEN CLASS */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-meta">Adam & Brigitte · Home & Family · Brain Dump</div>
+  <h1>The House, The Kids,<br>The Rhythms</h1>
+  <div class="header-sub">Processed from voice transcript — standalone session</div>
+</div>
+
+<div class="one-thing">
+  <div class="one-thing-label">One Thing Today</div>
+  <div class="one-thing-text">Have the family contribution conversation with the kids — Adam leads, keep it short and visual</div>
+</div>
+
+<div class="container">
+
+  <div class="emotion-card">
+    <div class="label">😌 Emotional Check-In</div>
+    Brigitte is carrying a quiet exhaustion — the invisible load of doing everything while kids absorb it as normal. There's also genuine warmth and creativity in this conversation: playful plans for the garden, ideas about teaching kids through doing, and a real desire to build shared rhythms rather than manage chaos. The frustration isn't resentment — it's a signal that systems are needed. Good energy underneath this.
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchView('covey', this)">Covey View</button>
+    <button class="tab" onclick="switchView('para', this)">PARA View</button>
+    <button class="tab" onclick="switchView('loops', this)">Open Loops</button>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterOwner('all', this)">All</button>
+    <button class="filter-btn" onclick="filterOwner('adam', this)">Adam</button>
+    <button class="filter-btn" onclick="filterOwner('brigitte', this)">Brigitte</button>
+    <button class="filter-btn" onclick="filterOwner('shared', this)">Shared</button>
+  </div>
+
+  <!-- COVEY VIEW -->
+  <div class="view active" id="view-covey">
+    <div class="covey-grid">
+
+      <div class="q-card q1">
+        <div class="q-title">⚡ Q1 — Do First</div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Have the family contribution talk — Adam leads, short, visual, no lecture. Assign one new kitchen task to each kid this week.</div>
+            <div class="task-tags"><span class="tag tag-project">Project</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Decide: who cleans up after cooking tonight? Start the rotation now, not "when we figure it all out."</div>
+            <div class="task-tags"><span class="tag tag-area">Area</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="q-card q2">
+        <div class="q-title">📅 Q2 — Schedule</div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Build a simple weekly chore rotation chart — visual, on the fridge. Jack (11): more complex tasks. Anya (5): simple helper role alongside someone.</div>
+            <div class="task-tags"><span class="tag tag-project">Project</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Set daily adult wellness block (lymphatic drainage + Kundalini or equivalent) — pick a consistent time, put it on the schedule as non-negotiable.</div>
+            <div class="task-tags"><span class="tag tag-area">Area</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Teach kids the lymphatic drainage basics — frame it as "why we move," not as a chore. Make it fun, do it together once.</div>
+            <div class="task-tags"><span class="tag tag-area">Area</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Plan the garden outdoor space — tent/canopy area near caravan/palm tree for kids to play (or sleep) May–Nov. Source cheap tent from Decathlon.</div>
+            <div class="task-tags"><span class="tag tag-project">Project</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Tidy the front driveway/panties area — pallets, natural objects, make it decorated and usable. Creative garden corner project.</div>
+            <div class="task-tags"><span class="tag tag-project">Project</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="adam">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Create a simple interactive Claude-connected family dashboard for weekly planning, wellness blocks, and task tracking (Brigitte's idea — carry forward).</div>
+            <div class="task-tags"><span class="tag tag-project">Project</span><span class="tag tag-adam">Adam</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="q-card q3">
+        <div class="q-title">🔁 Q3 — Question / Delegate</div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Add tent/canopy store reminder for November — set a phone reminder so it doesn't get forgotten at winter changeover.</div>
+            <div class="task-tags"><span class="tag tag-area">Area</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Throw out the broken tent — decision already made, just action it.</div>
+            <div class="task-tags"><span class="tag tag-area">Area</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="q-card q4">
+        <div class="q-title">🗑️ Q4 — Let Go</div>
+
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body">
+            <div class="task-text">Lengthy discussion about cracked feet skin care. (Noted: itch = early warning to act. That's the actual insight. Filed.)</div>
+            <div class="task-tags"><span class="tag tag-resource">Resource</span><span class="tag tag-shared">Shared</span></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PARA VIEW -->
+  <div class="view" id="view-para">
+
+    <div class="para-section" id="para-projects">
+      <div class="para-header" onclick="togglePara('para-projects')">
+        📁 Projects <span class="para-chevron">▾</span>
+      </div>
+      <div class="para-body">
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Family contribution system — weekly chore chart, rotation, visual on fridge</div><div class="task-tags"><span class="tag tag-shared">Shared</span></div></div>
+        </div>
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Garden outdoor space — kids tent/canopy setup near caravan/palm tree</div><div class="task-tags"><span class="tag tag-shared">Shared</span></div></div>
+        </div>
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Driveway corner tidy + decoration with natural objects/pallets</div><div class="task-tags"><span class="tag tag-shared">Shared</span></div></div>
+        </div>
+        <div class="task-item" onclick="toggleDone(this)" data-owner="adam">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Claude-connected family weekly dashboard (Brigitte's vision)</div><div class="task-tags"><span class="tag tag-adam">Adam</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="para-section" id="para-areas">
+      <div class="para-header" onclick="togglePara('para-areas')">
+        🔄 Areas <span class="para-chevron">▾</span>
+      </div>
+      <div class="para-body">
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Daily adult wellness block — lymphatic drainage + movement practice, consistent time</div><div class="task-tags"><span class="tag tag-shared">Shared</span></div></div>
+        </div>
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Kids doing morning routine independently (teeth, four legs/exercises) before asking for things</div><div class="task-tags"><span class="tag tag-shared">Shared</span></div></div>
+        </div>
+        <div class="task-item" onclick="toggleDone(this)" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Tent/canopy storage reminder — must come in before winter (November)</div><div class="task-tags"><span class="tag tag-shared">Shared</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="para-section collapsed" id="para-resources">
+      <div class="para-header" onclick="togglePara('para-resources')">
+        📚 Resources <span class="para-chevron">▾</span>
+      </div>
+      <div class="para-body">
+        <div class="task-item" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Lymphatic system explainer for kids: "the heart pumps blood, but movement pumps your lymph — that's why we move each day." Use this framing.</div><div class="task-tags"><span class="tag tag-shared">Shared</span></div></div>
+        </div>
+        <div class="task-item" data-owner="shared">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Feet insight: itching = early warning for cracking. Act at first itch, not after cracking starts.</div><div class="task-tags"><span class="tag tag-shared">Shared</span></div></div>
+        </div>
+        <div class="task-item" data-owner="adam">
+          <div class="task-check"><div class="task-check-inner"></div></div>
+          <div class="task-body"><div class="task-text">Show Jack a video of himself at age 5 to reframe his sense of what Anya can/can't do — good perspective tool.</div><div class="task-tags"><span class="tag tag-adam">Adam</span></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- OPEN LOOPS VIEW -->
+  <div class="view" id="view-loops">
+    <div class="open-loops">
+      <h3>🔮 Open Loops — Needs a Decision</h3>
+
+      <div class="loop-item"><span class="loop-dot">◈</span>What exactly does the weekly contribution schedule look like? Who cooks which days, who cleans which days? Needs a written version, not just a conversation.</div>
+      <div class="loop-item"><span class="loop-dot">◈</span>What is the daily adult wellness window? Morning? After school drop? Needs a specific time agreed between Adam and Brigitte, or it won't happen.</div>
+      <div class="loop-item"><span class="loop-dot">◈</span>The Claude-connected family dashboard — is this a real project Adam will build, or an idea? Needs a yes/no + rough timeline.</div>
+      <div class="loop-item"><span class="loop-dot">◈</span>Garden tent — buy new from Decathlon or repurpose something existing? Budget decision needed before actioning.</div>
+      <div class="loop-item"><span class="loop-dot">◈</span>Privileges/phone access tied to contribution? Brigitte raised this — the logic is sound but the specific rules aren't defined yet. Needs agreement before the family conversation.</div>
+      <div class="loop-item"><span class="loop-dot">◈</span>What does Kundalini Yoga "a few times a week" actually mean for both of them? Which days, which time, together or separate?</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  function switchView(name, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleDone(el) {
+    el.classList.toggle('done');
+  }
+
+  function togglePara(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  function filterOwner(owner, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.task-item').forEach(item => {
+      const o = item.dataset.owner || 'shared';
+      if (owner === 'all') {
+        item.classList.remove('hidden');
+      } else if (owner === 'shared') {
+        o === 'shared' ? item.classList.remove('hidden') : item.classList.add('hidden');
+      } else {
+        (o === owner || o === 'shared') ? item.classList.remove('hidden') : item.classList.add('hidden');
+      }
+    });
+  }
+</script>
+</body>
+</html>
